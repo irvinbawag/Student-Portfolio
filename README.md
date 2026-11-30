@@ -31,7 +31,7 @@ My portfolio presents my work in programming, web development, and mobile applic
 
 ## Screenshot
 
-assets/portfolio-preview.png
+![Portfolio Preview](assets/portfolio-preview.png)
 
 ## Run Locally
 
