@@ -8,11 +8,6 @@
       rel="stylesheet"
       href="{{ url_for('static', filename='style.css') }}"
     />
-
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    />
   </head>
 
   <body>
@@ -34,68 +29,79 @@
       <h1 class="page-title">CONTACT ME</h1>
 
       <div class="contact-cards">
-        <!-- Email -->
-        <div class="contact-card">
-          <img
-            src="{{ url_for('static', filename='images/email.png') }}"
-            alt="Email"
-          />
+        <!-- EMAIL -->
 
-          <h3>Email</h3>
+        <a
+          href="https://mail.google.com/mail/?view=cm&fs=1&to=bawagirvin@gmail.com"
+          target="_blank"
+          class="contact-card-link"
+        >
+          <div class="contact-card">
+            <img
+              src="{{ url_for('static', filename='images/email.png') }}"
+              alt="Email"
+            />
 
-          <p>
-            
-              bawagirvin@gmail.com
-            
-          </p>
-        </div>
+            <h3>Email</h3>
 
-        <!-- Phone -->
-        <div class="contact-card">
-          <img
-            src="{{ url_for('static', filename='images/phone.png') }}"
-            alt="Phone"
-          />
+            <p>bawagirvin@gmail.com</p>
+          </div>
+        </a>
 
-          <h3>Phone</h3>
+        <!-- PHONE -->
 
-          <p>
-            
-              +63 916 457 8011
-            
-          </p>
-        </div>
+        <a href="tel:+639164578011" class="contact-card-link">
+          <div class="contact-card">
+            <img
+              src="{{ url_for('static', filename='images/phone.png') }}"
+              alt="Phone"
+            />
 
-        <!-- Location -->
-        <div class="contact-card">
-          <img
-            src="{{ url_for('static', filename='images/location.png') }}"
-            alt="Location"
-          />
+            <h3>Phone</h3>
 
-          <h3>Location</h3>
+            <p>+63 916 457 8011</p>
+          </div>
+        </a>
 
-          <p>Silang, Cavite, Philippines</p>
-        </div>
+        <!-- LOCATION -->
 
-        <!-- GitHub -->
-        <div class="contact-card">
-          <img
-            src="{{ url_for('static', filename='images/github.png') }}"
-            alt="GitHub"
-          />
+        <a
+          href="https://maps.google.com/?q=Silang,Cavite,Philippines"
+          target="_blank"
+          class="contact-card-link"
+        >
+          <div class="contact-card">
+            <img
+              src="{{ url_for('static', filename='images/location.png') }}"
+              alt="Location"
+            />
 
-          <h3>GitHub</h3>
+            <h3>Location</h3>
 
-          <p>
-            
-              github.com/irvinbawag
-            
-          </p>
-        </div>
+            <p>Silang, Cavite, Philippines</p>
+          </div>
+        </a>
+
+        <!-- GITHUB -->
+
+        <a
+          href="https://github.com/irvinbawag"
+          target="_blank"
+          class="contact-card-link"
+        >
+          <div class="contact-card">
+            <img
+              src="{{ url_for('static', filename='images/github.png') }}"
+              alt="GitHub"
+            />
+
+            <h3>GitHub</h3>
+
+            <p>github.com/irvinbawag</p>
+          </div>
+        </a>
       </div>
 
-      <!-- Message Section -->
       <div class="contact-form">
         <div class="message-header">
           <h2>Send Me a Message</h2>
