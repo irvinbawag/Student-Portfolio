@@ -1,6 +1,6 @@
 # Irvin Latrell L. Bawag Portfolio
 
-**Live website:** [View my portfolio](YOUR_RENDER_OR_GITHUB_PAGES_URL)
+**Live website:** [View my portfolio](https://student-portfolio-8dcu.onrender.com/)
 
 ## About
 
