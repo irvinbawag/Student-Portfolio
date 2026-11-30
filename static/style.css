@@ -509,3 +509,12 @@ footer {
 .contact-card-link:visited{
     color:inherit;
 }
+.send-message-btn {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.send-message-btn:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
