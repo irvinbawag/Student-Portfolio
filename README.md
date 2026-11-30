@@ -50,9 +50,9 @@ MY WEBSITE/
 ├── requirements.txt
 └── README.md
 Contact
-GitHub: YOUR_GITHUB_USERNAME
+GitHub: github.com/irvinbawag
 
-Email: YOUR_EMAIL_ADDRESS
+Email: bawagirvin@gmail.com
 
 # Student-Portfolio
 Integrative Prog Finals
