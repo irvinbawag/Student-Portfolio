@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+  <head>
+    <meta name="viewport" content="width=1200" />
+    <title>Skills</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static',filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav>
+      <div class="logo">IRVIN LATRELL L. BAWAG</div>
+
+      <ul>
+        <li><a href="/">HOME</a></li>
+        <li><a href="/about">ABOUT ME</a></li>
+        <li><a href="/skills">SKILLS</a></li>
+        <li><a href="/projects">PROJECTS</a></li>
+        <li><a href="/contact">CONTACT</a></li>
+      </ul>
+      <button id="darkModeToggle">◐</button>
+    </nav>
+
+    <div class="container">
+    <h1 class="page-title">TECHNICAL SKILLS</h1>
+
+    <div class="card">
+        <h3>Programming Skills</h3>
+
+        <p>Python</p>
+        <div class="bar">
+            <div class="fill python"></div>
+        </div>
+
+        <p>HTML</p>
+        <div class="bar">
+            <div class="fill html"></div>
+        </div>
+
+        <p>CSS</p>
+        <div class="bar">
+            <div class="fill css"></div>
+        </div>
+    </div>
+
+    <br><br>
+
+    <div class="card">
+        <h3>Skills Applied in Projects</h3>
+
+        <br>
+
+        <h4>Python</h4>
+        <p>
+            Used in the Student Information Management System, Mobile Grade Calculator, and Student Registration App to implement application logic,
+            data processing, and system functionalities.
+        </p>
+
+        <br>
+
+        <h4>HTML & CSS</h4>
+        <p>
+            Used in developing this Portfolio Website to create responsive layouts,
+            user interfaces, and visual styling.
+        </p>
+
+        <br>
+
+        <h4>Flask</h4>
+        <p>
+            Used as the backend framework for this Portfolio Website to handle
+            routing between pages and website functionality.
+        </p>
+
+        <br>
+
+        <h4>Visual Studio Code</h4>
+        <p>
+            Used as the primary development environment for creating, editing,
+            and testing all projects included in this portfolio.
+        </p>
+        <br>
+        <h4>React Native & Expo</h4>
+<p>
+    Used in the Student Registration App to create a mobile application
+    with form validation, state management, text inputs, and interactive
+    user functionality.
+</p>
+    </div>
+</div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

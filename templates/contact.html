@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <nav>
+      <div class="logo">IRVIN LATRELL L. BAWAG</div>
+
+      <ul>
+        <li><a href="/">HOME</a></li>
+        <li><a href="/about">ABOUT ME</a></li>
+        <li><a href="/skills">SKILLS</a></li>
+        <li><a href="/projects">PROJECTS</a></li>
+        <li><a href="/contact">CONTACT</a></li>
+      </ul>
+
+      <button id="darkModeToggle">◐</button>
+    </nav>
+
+    <div class="container">
+      <h1 class="page-title">CONTACT ME</h1>
+
+      <div class="contact-cards">
+        <!-- Email -->
+        <div class="contact-card">
+          <img
+            src="{{ url_for('static', filename='images/email.png') }}"
+            alt="Email"
+          />
+
+          <h3>Email</h3>
+
+          <p>
+            
+              bawagirvin@gmail.com
+            
+          </p>
+        </div>
+
+        <!-- Phone -->
+        <div class="contact-card">
+          <img
+            src="{{ url_for('static', filename='images/phone.png') }}"
+            alt="Phone"
+          />
+
+          <h3>Phone</h3>
+
+          <p>
+            
+              +63 916 457 8011
+            
+          </p>
+        </div>
+
+        <!-- Location -->
+        <div class="contact-card">
+          <img
+            src="{{ url_for('static', filename='images/location.png') }}"
+            alt="Location"
+          />
+
+          <h3>Location</h3>
+
+          <p>Silang, Cavite, Philippines</p>
+        </div>
+
+        <!-- GitHub -->
+        <div class="contact-card">
+          <img
+            src="{{ url_for('static', filename='images/github.png') }}"
+            alt="GitHub"
+          />
+
+          <h3>GitHub</h3>
+
+          <p>
+            
+              github.com/irvinbawag
+            
+          </p>
+        </div>
+      </div>
+
+      <!-- Message Section -->
+      <div class="contact-form">
+        <div class="message-header">
+          <h2>Send Me a Message</h2>
+        </div>
+
+        <form>
+          <input type="text" placeholder="Your Name" required />
+
+          <input type="email" placeholder="Your Email" required />
+
+          <textarea rows="6" placeholder="Your Message" required></textarea>
+
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <nav>
+      <div class="logo">IRVIN LATRELL L. BAWAG</div>
+
+      <ul>
+        <li><a href="/">HOME</a></li>
+        <li><a href="/about">ABOUT ME</a></li>
+        <li><a href="/skills">SKILLS</a></li>
+        <li><a href="/projects">PROJECTS</a></li>
+        <li><a href="/contact">CONTACT</a></li>
+      </ul>
+      <button id="darkModeToggle">◐</button>
+    </nav>
+
+    <div class="project-card">
+
+    <img src="{{ url_for('static', filename='images/sims.png') }}"
+         alt="Student Information Management System">
+
+    <div class="project-content">
+        <h3>Student Information Management System</h3>
+
+        <p>
+            A desktop-based application developed using Python that helps
+            manage student records efficiently. The system allows users
+            to add, update, search, and delete student information while
+            maintaining organized data storage.
+        </p>
+
+        <p><strong>Tools:</strong> Python, MySQL, VS Code</p>
+    </div>
+
+</div>
+
+      <div class="project-card">
+
+    <img src="{{ url_for('static', filename='images/grade-calculator.png') }}"
+         alt="Python Grade Calculator">
+
+    <div class="project-content">
+        <h3>Mobile Grade Calculator</h3>
+
+        <p>
+            A Python application that calculates student grades based on
+            user-inputted scores. The system computes averages and determines
+            performance results according to predefined grading criteria.
+        </p>
+
+        <p><strong>Tools:</strong> Python, VS Code</p>
+    </div>
+
+</div>
+
+     <div class="project-card">
+
+    <img src="{{ url_for('static', filename='images/product-ordering-app.jpg') }}"
+         alt="Product Ordering Application">
+
+    <div class="project-content">
+        <h3>Product Ordering Application</h3>
+
+        <p>
+            A mobile application that allows users to browse and order products through an interactive
+            user interface. The application enables users to select products,
+            manage orders, calculate purchase totals, and display order
+            information dynamically. 
+        </p>
+
+        <p>
+            <strong>Tools:</strong> React Native, Expo, JavaScript, VS Code
+        </p>
+
+    </div>
+
+</div>
+
+</div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+  </body>
+</html>
