@@ -8,9 +8,24 @@
 }
 
 body {
-  background: #f5f5f5;
+  background: linear-gradient(-45deg, #f5f5f5, #f5f5f5, #fff8dc, #f5f5f5);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
   color: #111;
   overflow-x: hidden;
+}
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 nav {
@@ -73,14 +88,24 @@ nav ul li a:hover {
 }
 
 .profile {
-  width: 250px;
-  height: 250px;
+  width: 300px;
+  height: 300px;
   object-fit: cover;
   border-radius: 50%;
   border: 6px solid #f4dc57;
+  box-shadow:
+    0 0 20px rgba(244, 208, 63, 0.6),
+    0 0 40px rgba(244, 208, 63, 0.4);
   margin-top: 30px;
+  transition: all 0.3s ease;
+  animation: float 3s ease-in-out infinite;
 }
-
+.profile:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 30px rgba(244, 208, 63, 0.8),
+    0 0 60px rgba(244, 208, 63, 0.5);
+}
 .btn {
   display: inline-block;
   margin-top: 25px;
@@ -489,32 +514,32 @@ footer {
 .project-content p {
   line-height: 1.6;
 }
-.contact-card-link{
-    text-decoration:none;
-    color:inherit;
-    display:block;
-    cursor:pointer;
+.contact-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  cursor: pointer;
 }
 
-.contact-card{
-    cursor:pointer;
-    transition:0.3s ease;
+.contact-card {
+  cursor: pointer;
+  transition: 0.3s ease;
 }
 
-.contact-card:hover{
-    transform:translateY(-8px);
-    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+.contact-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
 }
 
-.contact-card-link:visited{
-    color:inherit;
+.contact-card-link:visited {
+  color: inherit;
 }
 .send-message-btn {
-    transition: all 0.3s ease;
-    cursor: pointer;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .send-message-btn:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
 }
