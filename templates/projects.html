@@ -1,147 +1,247 @@
 <!doctype html>
 <html>
-  <head>
+
+<head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Projects</title>
 
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}"
-    />
-  </head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
 
-  <body>
+<body>
+
     <nav>
-      <div class="logo">IRVIN LATRELL L. BAWAG</div>
+        <div class="logo">IRVIN LATRELL L. BAWAG</div>
 
-      <ul>
-        <li><a href="/">HOME</a></li>
-        <li><a href="/about">ABOUT ME</a></li>
-        <li><a href="/skills">SKILLS</a></li>
-        <li><a href="/projects">PROJECTS</a></li>
-        <li><a href="/contact">CONTACT</a></li>
-      </ul>
+        <ul>
+            <li><a href="/">HOME</a></li>
+            <li><a href="/about">ABOUT ME</a></li>
+            <li><a href="/skills">SKILLS</a></li>
+            <li><a href="/projects">PROJECTS</a></li>
+            <li><a href="/contact">CONTACT</a></li>
+        </ul>
 
-      <button id="darkModeToggle">◐</button>
+        <button id="darkModeToggle">◐</button>
     </nav>
 
     <div class="container">
-      <h1 class="page-title">PROJECTS</h1>
 
-      <!-- PROJECT 1 -->
-      <div class="project-card">
-        <a href="https://your-project-1-link.com" target="_blank">
-          <img
-            src="{{ url_for('static', filename='images/sims.png') }}"
-            alt="Student Information Management System"
-            class="project-image"
-            onclick="
-              openImage(this.src);
-              event.preventDefault();
-            "
-          />
-        </a>
+        <div class="project-header">
+            <h1 class="page-title">PROJECTS</h1>
 
-        <div class="project-content">
-          <h3>Student Information Management System</h3>
-
-          <p>
-            A desktop-based application developed using Python that helps manage
-            student records efficiently. The system allows users to add, update,
-            search, and delete student information while maintaining organized
-            data storage.
-          </p>
-
-          <p><strong>Tools:</strong> Python, MySQL, VS Code</p>
-
-          <a
-            href="https://your-project-1-link.com"
-            target="_blank"
-            class="project-btn"
-          >
-            View Project →
-          </a>
+            <button id="addProjectBtn" class="add-project-btn">
+                + ADD PROJECT
+            </button>
         </div>
-      </div>
 
-      <!-- PROJECT 2 -->
-      <div class="project-card">
-        <a href="https://your-project-2-link.com" target="_blank">
-          <img
-            src="{{ url_for('static', filename='images/grade-calculator.png') }}"
-            alt="Python Grade Calculator"
-            class="project-image"
-            onclick="
-              openImage(this.src);
-              event.preventDefault();
-            "
-          />
-        </a>
+        <!-- PROJECT 1 -->
+        <div class="project-card">
 
-        <div class="project-content">
-          <h3>Mobile Grade Calculator</h3>
+            <a
+                href="{{ url_for('static', filename='images/sims.png') }}"
+                onclick="openImage(this.href); event.preventDefault();"
+            >
+                <img
+                    src="{{ url_for('static', filename='images/sims.png') }}"
+                    alt="Student Information Management System"
+                    class="project-image"
+                    onclick="openImage(this.src); event.preventDefault();"
+                />
+            </a>
 
-          <p>
-            A Python application that calculates student grades based on
-            user-inputted scores. The system computes averages and determines
-            performance results according to predefined grading criteria.
-          </p>
+            <div class="project-content">
 
-          <p><strong>Tools:</strong> Python, VS Code</p>
+                <h3>Student Information Management System</h3>
 
-          <a
-            href="https://your-project-2-link.com"
-            target="_blank"
-            class="project-btn"
-          >
-            View Project →
-          </a>
+                <p>
+                    A desktop-based application developed using Python that helps manage
+                    student records efficiently. The system allows users to add, update,
+                    search, and delete student information while maintaining organized
+                    data storage.
+                </p>
+
+                <p>
+                    <strong>Tools:</strong>
+                    Python, MySQL, VS Code
+                </p>
+
+                <a
+                    href="{{ url_for('static', filename='images/sims.png') }}"
+                    onclick="openImage(this.href); event.preventDefault();"
+                    class="project-btn">
+                    View Project Image →
+                </a>
+
+            </div>
+
         </div>
-      </div>
 
-      <!-- PROJECT 3 -->
-      <div class="project-card">
-        <a href="https://your-project-3-link.com" target="_blank">
-          <img
-            src="{{ url_for('static', filename='images/product-ordering-app.jpg') }}"
-            alt="Product Ordering Application"
-            class="project-image"
-            onclick="
-              openImage(this.src);
-              event.preventDefault();
-            "
-          />
-        </a>
+        <!-- PROJECT 2 -->
+        <div class="project-card">
 
-        <div class="project-content">
-          <h3>Product Ordering Application</h3>
+            <a href="https://github.com/irvinbawag/mobile-grade-calculator" target="_blank">
+                <img
+                    src="{{ url_for('static', filename='images/grade-calculator.png') }}"
+                    alt="Mobile Grade Calculator"
+                    class="project-image"
+                    onclick="openImage(this.src); event.preventDefault();"
+                />
+            </a>
 
-          <p>
-            A mobile application that allows users to browse and order products
-            through an interactive user interface. The application enables users
-            to select products, manage orders, calculate purchase totals, and
-            display order information dynamically.
-          </p>
+            <div class="project-content">
 
-          <p><strong>Tools:</strong> React Native, Expo, JavaScript, VS Code</p>
+                <h3>Mobile Grade Calculator</h3>
 
-          <a
-            href="https://your-project-3-link.com"
-            target="_blank"
-            class="project-btn"
-          >
-            View Project →
-          </a>
+                <p>
+                    A mobile application developed using React Native that calculates
+                    student grades based on user-inputted scores. The application
+                    computes averages, determines grade equivalents, and displays
+                    academic performance results through an intuitive user interface.
+                </p>
+
+                <p>
+                    <strong>Tools:</strong>
+                    React Native, TypeScript, Expo, VS Code
+                </p>
+
+                <a
+                    href="https://github.com/irvinbawag/mobile-grade-calculator"
+                    target="_blank"
+                    class="project-btn">
+                    View Source Code →
+                </a>
+
+            </div>
+
         </div>
-      </div>
+
+        <!-- PROJECT 3 -->
+        <div class="project-card">
+
+            <a
+                href="{{ url_for('static', filename='images/product-ordering-app.jpg') }}"
+                onclick="openImage(this.href); event.preventDefault();"
+            >
+                <img
+                    src="{{ url_for('static', filename='images/product-ordering-app.jpg') }}"
+                    alt="Product Ordering Application"
+                    class="project-image"
+                    onclick="openImage(this.src); event.preventDefault();"
+                />
+            </a>
+
+            <div class="project-content">
+
+                <h3>Product Ordering Application</h3>
+
+                <p>
+                    A mobile application that allows users to browse and order products
+                    through an interactive user interface. The application enables users
+                    to select products, manage orders, calculate purchase totals, and
+                    display order information dynamically.
+                </p>
+
+                <p>
+                    <strong>Tools:</strong>
+                    React Native, Expo, JavaScript, VS Code
+                </p>
+
+                <a
+                    href="{{ url_for('static', filename='images/product-ordering-app.jpg') }}"
+                    onclick="openImage(this.href); event.preventDefault();"
+                    class="project-btn">
+                    View Project Image →
+                </a>
+
+            </div>
+
+        </div>
+
+        <div id="savedProjects" aria-live="polite"></div>
+
+    </div>
+
+    <!-- ADD PROJECT MODAL -->
+
+    <div id="projectModal" class="project-modal">
+
+        <div class="project-modal-content">
+
+            <span id="closeProjectModal" class="close-modal">
+                &times;
+            </span>
+
+            <h2>Add New Project</h2>
+
+            <form id="projectForm">
+
+                <label for="projectTitle">Project Title</label>
+                <input
+                    id="projectTitle"
+                    name="title"
+                    type="text"
+                    placeholder="e.g. Mobile Grade Calculator"
+                    required
+                >
+
+                <label for="projectLink">GitHub or Website Link</label>
+                <input
+                    id="projectLink"
+                    name="link"
+                    type="url"
+                    placeholder="https://..."
+                    required
+                >
+
+                <label for="projectDescription">Project Description</label>
+                <textarea
+                    id="projectDescription"
+                    name="description"
+                    rows="5"
+                    placeholder="Short description of the project..."
+                    required
+                ></textarea>
+
+                <label for="projectTools">Tools Used</label>
+                <input
+                    id="projectTools"
+                    name="tools"
+                    type="text"
+                    placeholder="React Native, Expo, VS Code"
+                    required
+                >
+
+                <div class="modal-buttons">
+
+                    <button
+                        type="button"
+                        id="cancelProjectBtn"
+                        class="cancel-btn">
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="save-btn">
+                        SAVE PROJECT
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
     </div>
 
     <!-- IMAGE MODAL -->
 
     <div id="imageModal" class="modal" onclick="closeImage()">
-      <img id="modalImg" />
+        <img id="modalImg" />
     </div>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
-  </body>
+
+</body>
+
 </html>

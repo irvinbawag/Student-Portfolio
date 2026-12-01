@@ -560,3 +560,112 @@ footer {
   color: #111;
   transform: translateY(-3px);
 }
+
+.project-delete-btn {
+  display: inline-block;
+  margin: 12px 0 0 10px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #a62828;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.project-delete-btn:hover {
+  background: #7d1d1d;
+  transform: translateY(-3px);
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.add-project-btn {
+  background: #ffd700;
+  color: black;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 30px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.add-project-btn:hover {
+  transform: translateY(-3px);
+}
+
+.project-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.project-modal-content {
+  background: white;
+  width: 520px;
+  max-width: 90%;
+  padding: 30px;
+  border-radius: 20px;
+  position: relative;
+}
+
+.project-modal-content h2 {
+  margin-bottom: 20px;
+}
+
+.project-modal-content form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-modal-content input,
+.project-modal-content textarea {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+
+.close-modal {
+  position: absolute;
+  right: 20px;
+  top: 15px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.cancel-btn {
+  padding: 12px 20px;
+  border: 1px solid #ccc;
+  border-radius: 30px;
+  background: white;
+}
+
+.save-btn {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  background: #ffd700;
+  color: black;
+  font-weight: 700;
+}
