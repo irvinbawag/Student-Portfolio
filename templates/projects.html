@@ -29,14 +29,18 @@
       <h1 class="page-title">PROJECTS</h1>
 
       <!-- PROJECT 1 -->
-
       <div class="project-card">
-        <img
-          src="{{ url_for('static', filename='images/sims.png') }}"
-          alt="Student Information Management System"
-          class="project-image"
-          onclick="openImage(this.src)"
-        />
+        <a href="https://your-project-1-link.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='images/sims.png') }}"
+            alt="Student Information Management System"
+            class="project-image"
+            onclick="
+              openImage(this.src);
+              event.preventDefault();
+            "
+          />
+        </a>
 
         <div class="project-content">
           <h3>Student Information Management System</h3>
@@ -48,22 +52,31 @@
             data storage.
           </p>
 
-          <p>
-            <strong>Tools:</strong>
-            Python, MySQL, VS Code
-          </p>
+          <p><strong>Tools:</strong> Python, MySQL, VS Code</p>
+
+          <a
+            href="https://your-project-1-link.com"
+            target="_blank"
+            class="project-btn"
+          >
+            View Project →
+          </a>
         </div>
       </div>
 
       <!-- PROJECT 2 -->
-
       <div class="project-card">
-        <img
-          src="{{ url_for('static', filename='images/grade-calculator.png') }}"
-          alt="Python Grade Calculator"
-          class="project-image"
-          onclick="openImage(this.src)"
-        />
+        <a href="https://your-project-2-link.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='images/grade-calculator.png') }}"
+            alt="Python Grade Calculator"
+            class="project-image"
+            onclick="
+              openImage(this.src);
+              event.preventDefault();
+            "
+          />
+        </a>
 
         <div class="project-content">
           <h3>Mobile Grade Calculator</h3>
@@ -74,22 +87,31 @@
             performance results according to predefined grading criteria.
           </p>
 
-          <p>
-            <strong>Tools:</strong>
-            Python, VS Code
-          </p>
+          <p><strong>Tools:</strong> Python, VS Code</p>
+
+          <a
+            href="https://your-project-2-link.com"
+            target="_blank"
+            class="project-btn"
+          >
+            View Project →
+          </a>
         </div>
       </div>
 
       <!-- PROJECT 3 -->
-
       <div class="project-card">
-        <img
-          src="{{ url_for('static', filename='images/product-ordering-app.jpg') }}"
-          alt="Product Ordering Application"
-          class="project-image"
-          onclick="openImage(this.src)"
-        />
+        <a href="https://your-project-3-link.com" target="_blank">
+          <img
+            src="{{ url_for('static', filename='images/product-ordering-app.jpg') }}"
+            alt="Product Ordering Application"
+            class="project-image"
+            onclick="
+              openImage(this.src);
+              event.preventDefault();
+            "
+          />
+        </a>
 
         <div class="project-content">
           <h3>Product Ordering Application</h3>
@@ -101,10 +123,15 @@
             display order information dynamically.
           </p>
 
-          <p>
-            <strong>Tools:</strong>
-            React Native, Expo, JavaScript, VS Code
-          </p>
+          <p><strong>Tools:</strong> React Native, Expo, JavaScript, VS Code</p>
+
+          <a
+            href="https://your-project-3-link.com"
+            target="_blank"
+            class="project-btn"
+          >
+            View Project →
+          </a>
         </div>
       </div>
     </div>
