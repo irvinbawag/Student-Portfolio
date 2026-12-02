@@ -10,63 +10,30 @@
   </head>
 
   <body>
-    <nav>
-      <div class="logo">IRVIN LATRELL L. BAWAG</div>
-
-      <ul>
-        <li><a href="/">HOME</a></li>
-        <li><a href="/about">ABOUT ME</a></li>
-        <li><a href="/skills">SKILLS</a></li>
-        <li><a href="/projects">PROJECTS</a></li>
-        <li><a href="/contact">CONTACT</a></li>
-      </ul>
-      <button id="darkModeToggle">◐</button>
-    </nav>
+    {% include "_navigation.html" %}
 
     <div class="container">
-      <h1 class="page-title">ABOUT ME</h1>
+      <h1 class="page-title">{{ settings["about_page_title"] }}</h1>
 
       <div class="cards">
         <div class="card">
-          <h3>Personal Background</h3>
-          <p>
-            I am a Bachelor of Science in Information Technology student with a
-            strong interest in programming, web design, and software
-            development. I enjoy exploring new technologies, learning
-            programming languages, and improving my technical skills. I consider
-            myself adaptable, responsible, and motivated to learn new things. I
-            also value teamwork, communication, and problem-solving, which help
-            me grow both personally and academically.
-          </p>
+          <h3>{{ settings["background_title"] }}</h3>
+          <p>{{ settings["background_text"] }}</p>
         </div>
 
         <div class="card">
-          <h3>Educational Background</h3>
+          <h3>{{ settings["education_title"] }}</h3>
+          {% for school, program, years in education %}
           <br />
-          <h4>FEU Cavite</h4>
-          <p>Bachelor of Science in Information Technology</p>
-          <p>2024 - Present</p>
-          <br />
-          <h4>FEU Cavite</h4>
-          <p>Junior High School - Senior High School</p>
-          <p>2018 - 2024</p>
-          <br />
-          <h4>Father Michael Donoher Memorial School</h4>
-          <p>Elementary</p>
-          <p>2013 - 2018</p>
+          <h4>{{ school }}</h4>
+          <p>{{ program }}</p>
+          <p>{{ years }}</p>
+          {% endfor %}
         </div>
 
         <div class="card">
-          <h3>Goals</h3>
-          <p>
-            My goal is to become a skilled and knowledgeable software developer
-            who can create useful, innovative, and user-friendly technology
-            solutions. I aim to continuously improve my programming and
-            technical skills, gain hands-on experience through real-world
-            projects, and build a strong portfolio. In the future, I hope to
-            work with other professionals, contribute to meaningful projects,
-            and develop applications that can make people's lives easier.
-          </p>
+          <h3>{{ settings["goals_title"] }}</h3>
+          <p>{{ settings["goals_text"] }}</p>
         </div>
       </div>
     </div>

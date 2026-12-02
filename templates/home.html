@@ -10,55 +10,45 @@
   </head>
 
   <body>
-    <nav>
-      <div class="logo">IRVIN LATRELL L. BAWAG</div>
-
-      <ul>
-        <li><a href="/">HOME</a></li>
-        <li><a href="/about">ABOUT ME</a></li>
-        <li><a href="/skills">SKILLS</a></li>
-        <li><a href="/projects">PROJECTS</a></li>
-        <li><a href="/contact">CONTACT</a></li>
-      </ul>
-      <button id="darkModeToggle">◐</button>
-    </nav>
+    {% include "_navigation.html" %}
 
     <section class="hero">
-      <h1>WELCOME TO MY PAGE!</h1>
+      <h1>{{ settings["hero_title"] }}</h1>
 
-      <h2>IRVIN LATRELL L. BAWAG</h2>
+      <h2>{{ settings["full_name"] }}</h2>
 
-      <p id="typing-text"></p>
+      <p id="typing-text" data-text="{{ settings['intro_text'] }}"></p>
 
-      <a href="/about" class="btn"> About Me </a>
+      <a href="/about" class="btn">{{ settings["home_about_label"] }}</a>
 
       <br />
 
       <img
-        src="{{ url_for('static',filename='images/profile.jpg') }}"
+        src="{{ image_url(settings['profile_image']) }}"
         class="profile"
+        alt="{{ settings['full_name'] }}"
       />
     </section>
 
     <section class="stats">
       <div class="stat-card">
-        <h2>3+</h2>
-        <p>Projects</p>
+        <h2>{{ settings["stat_one_value"] }}</h2>
+        <p>{{ settings["stat_one_label"] }}</p>
       </div>
 
       <div class="stat-card">
-        <h2>7+</h2>
-        <p>Python Topics</p>
+        <h2>{{ settings["stat_two_value"] }}</h2>
+        <p>{{ settings["stat_two_label"] }}</p>
       </div>
 
       <div class="stat-card">
-        <h2>100%</h2>
-        <p>Dedication</p>
+        <h2>{{ settings["stat_three_value"] }}</h2>
+        <p>{{ settings["stat_three_label"] }}</p>
       </div>
     </section>
 
     <footer>
-      <p>© 2026 Irvin Latrell L. Bawag</p>
+      <p>{{ settings["footer_text"] }}</p>
     </footer>
 
     <script src="{{ url_for('static',filename='script.js') }}"></script>

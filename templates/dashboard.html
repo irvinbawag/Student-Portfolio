@@ -1,0 +1,523 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portfolio Dashboard</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body class="admin-dashboard">
+    <header class="admin-header">
+      <a class="admin-brand" href="{{ url_for('home') }}">Portfolio Admin</a>
+      <div class="admin-header-actions">
+        <a
+          class="admin-preview"
+          href="{{ url_for('home') }}"
+          target="_blank"
+          rel="noopener"
+          >View portfolio</a
+        >
+        <form action="{{ url_for('logout') }}" method="post">
+          <button class="admin-logout" type="submit">Log out</button>
+        </form>
+      </div>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-welcome">
+        <p class="admin-eyebrow">PORTFOLIO ADMINISTRATION</p>
+        <h1>Dashboard</h1>
+        <p>Edit the content that appears on your public portfolio.</p>
+      </section>
+
+      {% with messages = get_flashed_messages(with_categories=true) %} {% if
+      messages %}
+      <div class="admin-messages" aria-live="polite">
+        {% for category, message in messages %}
+        <p class="admin-message {{ category }}">{{ message }}</p>
+        {% endfor %}
+      </div>
+      {% endif %} {% endwith %}
+
+      <nav class="admin-section-nav" aria-label="Dashboard sections">
+        <a href="#site">Site details</a>
+        <a href="#home">Home page</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <section class="admin-section" id="site">
+        <div class="admin-section-heading">
+          <div>
+            <p class="admin-eyebrow">GLOBAL CONTENT</p>
+            <h2>Site details</h2>
+            <p>Update your site name, navigation labels, and footer.</p>
+          </div>
+        </div>
+        <form
+          class="admin-form"
+          action="{{ url_for('update_settings', section='site') }}"
+          method="post"
+        >
+          <label
+            >Site name
+            <input
+              name="site_name"
+              value="{{ settings['site_name'] }}"
+              required
+            />
+          </label>
+          <div class="admin-field-grid">
+            <label
+              >Home navigation label<input
+                name="nav_home"
+                value="{{ settings['nav_home'] }}"
+                required
+            /></label>
+            <label
+              >About navigation label<input
+                name="nav_about"
+                value="{{ settings['nav_about'] }}"
+                required
+            /></label>
+            <label
+              >Skills navigation label<input
+                name="nav_skills"
+                value="{{ settings['nav_skills'] }}"
+                required
+            /></label>
+            <label
+              >Projects navigation label<input
+                name="nav_projects"
+                value="{{ settings['nav_projects'] }}"
+                required
+            /></label>
+            <label
+              >Contact navigation label<input
+                name="nav_contact"
+                value="{{ settings['nav_contact'] }}"
+                required
+            /></label>
+            <label
+              >Login navigation label<input
+                name="nav_login"
+                value="{{ settings['nav_login'] }}"
+                required
+            /></label>
+          </div>
+          <label
+            >Footer text<input
+              name="footer_text"
+              value="{{ settings['footer_text'] }}"
+              required
+          /></label>
+          <button class="admin-save" type="submit">Save site details</button>
+        </form>
+      </section>
+
+      <section class="admin-section" id="home">
+        <div class="admin-section-heading">
+          <div>
+            <p class="admin-eyebrow">LANDING PAGE</p>
+            <h2>Home page</h2>
+            <p>Edit the introduction, portrait, and highlight cards.</p>
+          </div>
+        </div>
+        <form
+          class="admin-form"
+          action="{{ url_for('update_settings', section='home') }}"
+          method="post"
+          enctype="multipart/form-data"
+        >
+          <label
+            >Welcome heading<input
+              name="hero_title"
+              value="{{ settings['hero_title'] }}"
+              required
+          /></label>
+          <label
+            >Your displayed name<input
+              name="full_name"
+              value="{{ settings['full_name'] }}"
+              required
+          /></label>
+          <label
+            >Introduction<textarea name="intro_text" rows="4" required>
+{{ settings['intro_text'] }}</textarea
+            >
+          </label>
+          <label
+            >About link button text<input
+              name="home_about_label"
+              value="{{ settings['home_about_label'] }}"
+              required
+          /></label>
+          <div class="admin-image-field">
+            <img
+              src="{{ image_url(settings['profile_image']) }}"
+              alt="Current profile photo"
+            />
+            <label
+              >Change profile photo
+              <input
+                type="file"
+                name="profile_image"
+                accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp"
+              />
+              <small>Optional. JPG, PNG, GIF, or WEBP; up to 8 MB.</small>
+            </label>
+          </div>
+          <h3>Home page highlights</h3>
+          <div class="admin-field-grid">
+            <label
+              >Highlight 1 value<input
+                name="stat_one_value"
+                value="{{ settings['stat_one_value'] }}"
+                required
+            /></label>
+            <label
+              >Highlight 1 label<input
+                name="stat_one_label"
+                value="{{ settings['stat_one_label'] }}"
+                required
+            /></label>
+            <label
+              >Highlight 2 value<input
+                name="stat_two_value"
+                value="{{ settings['stat_two_value'] }}"
+                required
+            /></label>
+            <label
+              >Highlight 2 label<input
+                name="stat_two_label"
+                value="{{ settings['stat_two_label'] }}"
+                required
+            /></label>
+            <label
+              >Highlight 3 value<input
+                name="stat_three_value"
+                value="{{ settings['stat_three_value'] }}"
+                required
+            /></label>
+            <label
+              >Highlight 3 label<input
+                name="stat_three_label"
+                value="{{ settings['stat_three_label'] }}"
+                required
+            /></label>
+          </div>
+          <button class="admin-save" type="submit">Save home page</button>
+        </form>
+      </section>
+
+      <section class="admin-section" id="about">
+        <div class="admin-section-heading">
+          <div>
+            <p class="admin-eyebrow">ABOUT PAGE</p>
+            <h2>About</h2>
+            <p>Edit your biography, education, and goals.</p>
+          </div>
+        </div>
+        <form
+          class="admin-form"
+          action="{{ url_for('update_settings', section='about') }}"
+          method="post"
+        >
+          <label
+            >Page heading<input
+              name="about_page_title"
+              value="{{ settings['about_page_title'] }}"
+              required
+          /></label>
+          <label
+            >Biography card heading<input
+              name="background_title"
+              value="{{ settings['background_title'] }}"
+              required
+          /></label>
+          <label
+            >Biography<textarea name="background_text" rows="6" required>
+{{ settings['background_text'] }}</textarea
+            >
+          </label>
+          <label
+            >Education card heading<input
+              name="education_title"
+              value="{{ settings['education_title'] }}"
+              required
+          /></label>
+          <label
+            >Education entries
+            <textarea name="education_entries" rows="6" required>
+{{ settings['education_entries'] }}</textarea
+            >
+            <small>One entry per line: School | Program or level | Years</small>
+          </label>
+          <label
+            >Goals card heading<input
+              name="goals_title"
+              value="{{ settings['goals_title'] }}"
+              required
+          /></label>
+          <label
+            >Goals<textarea name="goals_text" rows="6" required>
+{{ settings['goals_text'] }}</textarea
+            >
+          </label>
+          <button class="admin-save" type="submit">Save about page</button>
+        </form>
+      </section>
+
+      <section class="admin-section" id="skills">
+        <div class="admin-section-heading">
+          <div>
+            <p class="admin-eyebrow">SKILLS PAGE</p>
+            <h2>Skills</h2>
+            <p>Set skill names, proficiency bars, and project experience.</p>
+          </div>
+        </div>
+        <form
+          class="admin-form"
+          action="{{ url_for('update_settings', section='skills') }}"
+          method="post"
+        >
+          <label
+            >Page heading<input
+              name="skills_page_title"
+              value="{{ settings['skills_page_title'] }}"
+              required
+          /></label>
+          <label
+            >Proficiency section heading<input
+              name="programming_title"
+              value="{{ settings['programming_title'] }}"
+              required
+          /></label>
+          <label
+            >Proficiency skills
+            <textarea name="programming_skills" rows="5" required>
+{{ settings['programming_skills'] }}</textarea
+            >
+            <small
+              >One skill per line: Skill name | Percentage from 0 to 100</small
+            >
+          </label>
+          <label
+            >Applied skills section heading<input
+              name="applied_skills_title"
+              value="{{ settings['applied_skills_title'] }}"
+              required
+          /></label>
+          <label
+            >Skills used in projects
+            <textarea name="applied_skills" rows="8" required>
+{{ settings['applied_skills'] }}</textarea
+            >
+            <small>One entry per line: Skill name | Description</small>
+          </label>
+          <button class="admin-save" type="submit">Save skills page</button>
+        </form>
+      </section>
+
+      <section class="admin-section" id="projects">
+        <div class="admin-section-heading">
+          <div>
+            <p class="admin-eyebrow">PORTFOLIO WORK</p>
+            <h2>Projects</h2>
+            <p>
+              Add, edit, or remove projects shown on your public projects page.
+            </p>
+          </div>
+        </div>
+
+        {% for project in projects %}
+        <article class="admin-project">
+          <div class="admin-project-heading">
+            <h3>{{ project["title"] }}</h3>
+            {% if project["image"] %}
+            <img src="{{ image_url(project['image']) }}" alt="" />
+            {% endif %}
+          </div>
+          <form
+            class="admin-form"
+            action="{{ url_for('update_project', project_id=project['id']) }}"
+            method="post"
+            enctype="multipart/form-data"
+          >
+            <label
+              >Project title<input
+                name="title"
+                value="{{ project['title'] }}"
+                required
+            /></label>
+            <label
+              >Description<textarea name="description" rows="4" required>
+{{ project['description'] }}</textarea
+              >
+            </label>
+            <label
+              >Tools used<input
+                name="tools"
+                value="{{ project['tools'] }}"
+                required
+            /></label>
+            <label
+              >Project link (optional, must start with http:// or
+              https://)<input
+                name="link"
+                type="url"
+                value="{{ project['link'] }}"
+            /></label>
+            <label
+              >Replace project image
+              <input
+                type="file"
+                name="image"
+                accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp"
+              />
+              <small>Optional. Leave empty to keep the current image.</small>
+            </label>
+            <button class="admin-save" type="submit">Save project</button>
+          </form>
+          <form
+            class="admin-delete-form"
+            action="{{ url_for('delete_project', project_id=project['id']) }}"
+            method="post"
+            onsubmit="return confirm('Delete this project?');"
+          >
+            <button class="admin-delete" type="submit">Delete project</button>
+          </form>
+        </article>
+        {% else %}
+        <p class="admin-empty">No projects yet. Add one below.</p>
+        {% endfor %}
+
+        <article class="admin-project admin-add-project">
+          <h3>Add a project</h3>
+          <form
+            class="admin-form"
+            action="{{ url_for('create_project') }}"
+            method="post"
+            enctype="multipart/form-data"
+          >
+            <label>Project title<input name="title" required /></label>
+            <label
+              >Description<textarea
+                name="description"
+                rows="4"
+                required
+              ></textarea>
+            </label>
+            <label
+              >Tools used<input
+                name="tools"
+                placeholder="Python, Flask"
+                required
+            /></label>
+            <label
+              >Project link (optional)<input
+                name="link"
+                type="url"
+                placeholder="https://..."
+            /></label>
+            <label
+              >Project image
+              <input
+                type="file"
+                name="image"
+                accept=".jpg,.jpeg,.png,.gif,.webp,image/jpeg,image/png,image/gif,image/webp"
+              />
+              <small>Optional. JPG, PNG, GIF, or WEBP; up to 8 MB.</small>
+            </label>
+            <button class="admin-save" type="submit">Add project</button>
+          </form>
+        </article>
+      </section>
+
+      <section class="admin-section" id="contact">
+        <div class="admin-section-heading">
+          <div>
+            <p class="admin-eyebrow">CONTACT PAGE</p>
+            <h2>Contact</h2>
+            <p>Update the contact details and links shown to visitors.</p>
+          </div>
+        </div>
+        <form
+          class="admin-form"
+          action="{{ url_for('update_settings', section='contact') }}"
+          method="post"
+        >
+          <label
+            >Page heading<input
+              name="contact_page_title"
+              value="{{ settings['contact_page_title'] }}"
+              required
+          /></label>
+          <label
+            >Email card label<input
+              name="contact_email_label"
+              value="{{ settings['contact_email_label'] }}"
+              required
+          /></label>
+          <label
+            >Email address<input
+              name="contact_email"
+              type="email"
+              value="{{ settings['contact_email'] }}"
+              required
+          /></label>
+          <label
+            >Phone card label<input
+              name="contact_phone_label"
+              value="{{ settings['contact_phone_label'] }}"
+              required
+          /></label>
+          <label
+            >Phone number<input
+              name="contact_phone"
+              value="{{ settings['contact_phone'] }}"
+              required
+          /></label>
+          <label
+            >Location card label<input
+              name="contact_location_label"
+              value="{{ settings['contact_location_label'] }}"
+              required
+          /></label>
+          <label
+            >Location<input
+              name="contact_location"
+              value="{{ settings['contact_location'] }}"
+              required
+          /></label>
+          <label
+            >GitHub card label<input
+              name="contact_github_label"
+              value="{{ settings['contact_github_label'] }}"
+              required
+          /></label>
+          <label
+            >GitHub profile URL<input
+              name="contact_github"
+              type="url"
+              value="{{ settings['contact_github'] }}"
+              required
+          /></label>
+          <label
+            >Message form heading<input
+              name="message_form_title"
+              value="{{ settings['message_form_title'] }}"
+              required
+          /></label>
+          <button class="admin-save" type="submit">Save contact page</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

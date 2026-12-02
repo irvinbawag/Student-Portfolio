@@ -11,28 +11,16 @@
   </head>
 
   <body>
-    <nav>
-      <div class="logo">IRVIN LATRELL L. BAWAG</div>
-
-      <ul>
-        <li><a href="/">HOME</a></li>
-        <li><a href="/about">ABOUT ME</a></li>
-        <li><a href="/skills">SKILLS</a></li>
-        <li><a href="/projects">PROJECTS</a></li>
-        <li><a href="/contact">CONTACT</a></li>
-      </ul>
-
-      <button id="darkModeToggle">◐</button>
-    </nav>
+    {% include "_navigation.html" %}
 
     <div class="container">
-      <h1 class="page-title">CONTACT ME</h1>
+      <h1 class="page-title">{{ settings["contact_page_title"] }}</h1>
 
       <div class="contact-cards">
         <!-- EMAIL -->
 
         <a
-          href="https://mail.google.com/mail/?view=cm&fs=1&to=bawagirvin@gmail.com"
+          href="mailto:{{ settings['contact_email'] }}"
           target="_blank"
           class="contact-card-link"
         >
@@ -42,31 +30,31 @@
               alt="Email"
             />
 
-            <h3>Email</h3>
+            <h3>{{ settings["contact_email_label"] }}</h3>
 
-            <p>bawagirvin@gmail.com</p>
+            <p>{{ settings["contact_email"] }}</p>
           </div>
         </a>
 
         <!-- PHONE -->
 
-        <a href="tel:+639164578011" class="contact-card-link">
+        <a href="tel:{{ settings['contact_phone']|replace(' ', '') }}" class="contact-card-link">
           <div class="contact-card">
             <img
               src="{{ url_for('static', filename='images/phone.png') }}"
               alt="Phone"
             />
 
-            <h3>Phone</h3>
+            <h3>{{ settings["contact_phone_label"] }}</h3>
 
-            <p>+63 916 457 8011</p>
+            <p>{{ settings["contact_phone"] }}</p>
           </div>
         </a>
 
         <!-- LOCATION -->
 
         <a
-          href="https://maps.google.com/?q=Silang,Cavite,Philippines"
+          href="https://maps.google.com/?q={{ settings['contact_location']|urlencode }}"
           target="_blank"
           class="contact-card-link"
         >
@@ -76,16 +64,16 @@
               alt="Location"
             />
 
-            <h3>Location</h3>
+            <h3>{{ settings["contact_location_label"] }}</h3>
 
-            <p>Silang, Cavite, Philippines</p>
+            <p>{{ settings["contact_location"] }}</p>
           </div>
         </a>
 
         <!-- GITHUB -->
 
         <a
-          href="https://github.com/irvinbawag"
+          href="{{ settings['contact_github'] }}"
           target="_blank"
           class="contact-card-link"
         >
@@ -95,16 +83,16 @@
               alt="GitHub"
             />
 
-            <h3>GitHub</h3>
+            <h3>{{ settings["contact_github_label"] }}</h3>
 
-            <p>github.com/irvinbawag</p>
+            <p>{{ settings["contact_github"]|replace('https://', '')|replace('http://', '') }}</p>
           </div>
         </a>
       </div>
 
       <div class="contact-form">
         <div class="message-header">
-          <h2>Send Me a Message</h2>
+          <h2>{{ settings["message_form_title"] }}</h2>
         </div>
 
         <form>

@@ -1,96 +1,42 @@
 <!doctype html>
 <html>
   <head>
-    <meta name="viewport" content="width=1200" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Skills</title>
     <link
       rel="stylesheet"
-      href="{{ url_for('static',filename='style.css') }}"
+      href="{{ url_for('static', filename='style.css') }}"
     />
   </head>
 
   <body>
-    <nav>
-      <div class="logo">IRVIN LATRELL L. BAWAG</div>
+    {% include "_navigation.html" %}
 
-      <ul>
-        <li><a href="/">HOME</a></li>
-        <li><a href="/about">ABOUT ME</a></li>
-        <li><a href="/skills">SKILLS</a></li>
-        <li><a href="/projects">PROJECTS</a></li>
-        <li><a href="/contact">CONTACT</a></li>
-      </ul>
-      <button id="darkModeToggle">◐</button>
-    </nav>
+    <main class="container">
+      <h1 class="page-title">{{ settings["skills_page_title"] }}</h1>
 
-    <div class="container">
-    <h1 class="page-title">TECHNICAL SKILLS</h1>
-
-    <div class="card">
-        <h3>Programming Skills</h3>
-
-        <p>Python</p>
+      <section class="card">
+        <h3>{{ settings["programming_title"] }}</h3>
+        {% for skill in programming_skills %}
+        <p>{{ skill.name }}</p>
         <div class="bar">
-            <div class="fill python"></div>
+          <div class="fill" style="width: {{ skill.percentage }}%"></div>
         </div>
+        {% endfor %}
+      </section>
 
-        <p>HTML</p>
-        <div class="bar">
-            <div class="fill html"></div>
-        </div>
+      <br /><br />
 
-        <p>CSS</p>
-        <div class="bar">
-            <div class="fill css"></div>
-        </div>
-    </div>
+      <section class="card">
+        <h3>{{ settings["applied_skills_title"] }}</h3>
+        {% for skill in applied_skills %}
+        <br />
+        <h4>{{ skill.name }}</h4>
+        <p>{{ skill.description }}</p>
+        {% endfor %}
+      </section>
+    </main>
 
-    <br><br>
-
-    <div class="card">
-        <h3>Skills Applied in Projects</h3>
-
-        <br>
-
-        <h4>Python</h4>
-        <p>
-            Used in the Student Information Management System, Mobile Grade Calculator, and Student Registration App to implement application logic,
-            data processing, and system functionalities.
-        </p>
-
-        <br>
-
-        <h4>HTML & CSS</h4>
-        <p>
-            Used in developing this Portfolio Website to create responsive layouts,
-            user interfaces, and visual styling.
-        </p>
-
-        <br>
-
-        <h4>Flask</h4>
-        <p>
-            Used as the backend framework for this Portfolio Website to handle
-            routing between pages and website functionality.
-        </p>
-
-        <br>
-
-        <h4>Visual Studio Code</h4>
-        <p>
-            Used as the primary development environment for creating, editing,
-            and testing all projects included in this portfolio.
-        </p>
-        <br>
-        <h4>React Native & Expo</h4>
-<p>
-    Used in the Student Registration App to create a mobile application
-    with form validation, state management, text inputs, and interactive
-    user functionality.
-</p>
-    </div>
-</div>
-    </div>
     <script src="{{ url_for('static', filename='script.js') }}"></script>
   </body>
 </html>
