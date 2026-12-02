@@ -52,8 +52,15 @@ nav {
 nav ul {
   list-style: none;
   display: flex;
+  flex: 1;
+  align-items: center;
   gap: 25px;
   flex-wrap: wrap;
+  margin-left: 35px;
+}
+
+nav ul .nav-dark-mode-item {
+  margin-left: auto;
 }
 
 nav ul li a {
@@ -61,6 +68,20 @@ nav ul li a {
   color: #111;
   font-weight: 600;
   transition: 0.3s;
+}
+
+nav ul li a.nav-login {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 20px;
+  background: #f4dc57;
+  color: #111;
+  font-weight: 700;
+}
+
+nav ul li a.nav-login:hover {
+  background: #edcf28;
+  color: #111;
 }
 
 nav ul li a:hover {
@@ -391,6 +412,11 @@ footer {
 }
 .dark-mode nav ul li a:hover {
   color: #f4dc57;
+}
+.dark-mode nav ul li a.nav-login,
+.dark-mode nav ul li a.nav-login:hover {
+  background: #f4dc57;
+  color: #111;
 }
 
 /* FORM */
@@ -1089,5 +1115,161 @@ footer {
   .admin-image-field {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+@media (max-width: 800px) {
+  nav {
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px 5%;
+  }
+
+  .logo {
+    font-size: clamp(16px, 4.5vw, 22px);
+  }
+
+  nav ul {
+    flex-basis: 100%;
+    justify-content: center;
+    gap: 10px 18px;
+    margin-left: 0;
+  }
+
+  nav ul .nav-dark-mode-item {
+    margin-left: 0;
+  }
+
+  nav ul li a {
+    display: inline-block;
+    padding: 6px 2px;
+  }
+
+  nav ul li a.nav-login {
+    padding: 7px 15px;
+  }
+
+  #darkModeToggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .container {
+    width: min(90%, 1100px);
+    padding: 24px 0;
+  }
+
+  .hero {
+    padding: 52px 16px;
+  }
+
+  .hero h2 {
+    font-size: clamp(22px, 5vw, 30px);
+    overflow-wrap: anywhere;
+  }
+
+  .profile {
+    width: min(75vw, 280px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .page-title {
+    font-size: clamp(30px, 7vw, 42px);
+    margin-bottom: 28px;
+  }
+
+  .project-card {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px;
+  }
+
+  .project-card > a {
+    width: min(100%, 400px);
+    align-self: center;
+  }
+
+  .project-card img {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .login-container {
+    width: auto;
+    max-width: 400px;
+    margin: 56px 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero {
+    padding: 40px 16px;
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 9vw, 44px);
+  }
+
+  .hero h2 {
+    margin-bottom: 14px;
+  }
+
+  #typing-text {
+    font-size: 16px;
+  }
+
+  .btn {
+    padding: 11px 26px;
+  }
+
+  .cards,
+  .contact-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .contact-card,
+  .contact-info {
+    padding: 20px;
+  }
+
+  .contact-card p {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-form {
+    padding: 20px;
+  }
+
+  .message-header h2 {
+    font-size: 25px;
+  }
+
+  .stats {
+    gap: 16px;
+    margin: 24px 16px 0;
+  }
+
+  .stat-card {
+    width: min(100%, 260px);
+  }
+
+  .admin-section {
+    padding: 18px;
+  }
+
+  .admin-section-heading h2 {
+    font-size: 21px;
+  }
+
+  .admin-project {
+    padding: 16px;
+  }
+
+  .admin-form input,
+  .admin-form textarea {
+    font-size: 16px;
   }
 }
