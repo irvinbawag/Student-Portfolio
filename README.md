@@ -25,9 +25,9 @@ My portfolio presents my work in programming, web development, and mobile applic
 
 | Project | Purpose | Tools | My Contribution | Evidence |
 |----------|----------|----------|----------|----------|
-| Student Information Management System | Student Information manage student records through CRUD operations | Python, MySQL, VS Code| Designed and developed the application, implemented record management functions, and created the user interface  | PROJECT_LINK |
-| Mobile Grade Calculator | Calculate and evaluate student grades based on assessment scores | Python, VS Code | Developed grading logic, input validation, and result computation features | PROJECT_LINK |
-| Product Ordering Application | Allow users to browse products, manage orders, and calculate totals | React Native, Expo, JavaScript, VS Code | Developed mobile interface, product ordering functionality, and dynamic order calculations | PROJECT_LINK |
+| Student Information Management System | Student Information manage student records through CRUD operations | Python, MySQL, VS Code| Designed and developed the application, implemented record management functions, and created the user interface  | https://github.com/irvinbawag/student-information-management-system |
+| Mobile Grade Calculator | Calculate and evaluate student grades based on assessment scores | Python, VS Code | Developed grading logic, input validation, and result computation features | https://github.com/irvinbawag/mobile-grade-calculator |
+| Product Ordering Application | Allow users to browse products, manage orders, and calculate totals | React Native, Expo, JavaScript, VS Code | Developed mobile interface, product ordering functionality, and dynamic order calculations | https://github.com/irvinbawag/product-ordering-app |
 
 ## Screenshot
 
